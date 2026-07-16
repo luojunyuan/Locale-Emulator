@@ -141,6 +141,11 @@ namespace LEProc
             }
         }
 
+        internal int TimezoneBias
+        {
+            get { return _leb.Timezone.Bias; }
+        }
+
         /// <summary>
         ///     Get or set the number of registry redirection entries.
         /// </summary>
@@ -172,6 +177,9 @@ namespace LEProc
         {
             if (string.IsNullOrEmpty(ApplicationName))
                 throw new Exception("ApplicationName cannot null.");
+
+            if (Arm64Process.TryStart(this, out var arm64Result))
+                return arm64Result;
 
             var newLEB = ArrayExtensions.StructToBytes(_leb);
             newLEB = newLEB.CombineWith(_registry.GetBinaryData());

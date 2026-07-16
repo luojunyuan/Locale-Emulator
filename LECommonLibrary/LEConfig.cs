@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Xml.Linq;
+using System.Windows.Forms;
 
 namespace LECommonLibrary
 {
